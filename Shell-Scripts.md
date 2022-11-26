@@ -1,8 +1,8 @@
 ## Basic Shell Script
 
-#!/bin/sh
-# This is a comment!
-echo Hello World	# This is a comment, too!
+`#!/bin/sh`
+`# This is a comment!`
+`echo Hello World	# This is a comment, too!`
 
 
 
@@ -18,19 +18,21 @@ Now while still in terminal navigate to an appropriate directory in my case the 
 Run the command chmod u+x myNewClickApp to make that file you just created an executable.
 Open up and text editor in my case [Sublime Text](https://href.li/?https://www.sublimetext.com/) and open the file you just created and write the following in that document:
 
-“` #!/bin/sh
+`“` #!/bin/sh`
 
-echo "Cliclick is clicking and writing on your page!”
+`echo "Cliclick is clicking and writing on your page!”`
 
-cliclick c:640,320;
+`cliclick c:640,320;`
 
-cliclick t:“Hello I’m your computer writing by myself in your text editor”
+`cliclick t:“Hello I’m your computer writing by myself in your text editor”`
 
-cliclick kp:enter
+`cliclick kp:enter`
 
-cliclick t:“Nothing weird about this at all”
+`cliclick t:“Nothing weird about this at all”`
 
-“` and now ‘Save’
+`“`` 
+
+and now ‘Save’
 
 IMPORTANT NOTE: Before running this script open up a blank 'Sublime Text’ text document and maximize it’s window. What this script will do when you run it is first click on the center of your page i.e. my screen resolution is 1280 X 640 / 2 = 640 X 320
 
