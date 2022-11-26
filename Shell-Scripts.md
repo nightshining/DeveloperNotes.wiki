@@ -21,7 +21,7 @@ Now while still in terminal navigate to an appropriate directory in my case the 
 Run the command chmod u+x myNewClickApp to make that file you just created an executable.
 Open up and text editor in my case [Sublime Text](https://href.li/?https://www.sublimetext.com/) and open the file you just created and write the following in that document:
 
-`“` #!/bin/sh`
+`#!/bin/sh`
 
 `echo "Cliclick is clicking and writing on your page!”`
 
@@ -33,7 +33,7 @@ Open up and text editor in my case [Sublime Text](https://href.li/?https://www.s
 
 `cliclick t:“Nothing weird about this at all”`
 
-`“`` 
+
 
 and now ‘Save’
 
