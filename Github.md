@@ -21,3 +21,5 @@ Install Submodules from fresh Clone:
 * git submodule update
 
 You should now have all your addon folders filled with the code from the repos you made into submodules in the previous steps.
+
+## Github Cloning
