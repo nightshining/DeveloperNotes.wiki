@@ -42,8 +42,7 @@ IMPORTANT NOTE: Before running this script open up a blank 'Sublime Text’ text
 Now in terminal you can run the command ./myNewCliclickApp and it will run the script you just wrote.
 It should work [something like this](https://href.li/?https://giphy.com/gifs/l41JNL5AK3x02uviU)
 
-## Remote Open Applications from Multiple Computers: 
-
+## Multi-Remote Application Open
 In this entry I’m going to describe how to remotely open an application for multiple computers on the same local network. In order to do this you will need to utilize a few different tools called [SSH Pass](https://href.li/?https://gist.github.com/arunoda/7790979) and [SSH Sudo](https://href.li/?https://code.google.com/archive/p/sshsudo/). This is specifically for Mac OSX. To do this for windows it is a much more difficult approach using Powershell (as far as I know).
 
 Install SSH Pass: This is required in order to utilize SSH Sudo which is the main script you will need in order for this to work. So go ahead and open up terminal and type the following:
@@ -61,3 +60,37 @@ Now, place this somewhere accessible. Example:
 
 Now that you have downloaded the file you need to make the script executable by running the following command in terminal.
 chmod +x ~/Desktop/ShellScripts/sshsudo
+
+3.Setup Computers: As I said previously, we will only be using Apple computers for this so that is what I will be describing.
+
+Go to System Preferences >> Users and Accounts.
+Unlock to make changes using your admin credentials.
+Click on the + sign to add a new user.
+It is very important that all your computers have the same username and password, also they should all have admin access, which is just a check box when creating a new user.
+Now that you have created a new user open System Preferences >> Network and write down your IP address. You’ll need this to access the computer later.
+Make sure every computer you set up is connected to the same Wifi or LAN network.
+Place an application or file on your ~/Desktop/SomeFileToTest.app
+4.Run Terminal Commands across Multiple Computers: Now that you have installed SSHPass, SSHSudo, and set up all your computers on the same network with the same usernames and passwords it’s time to run a command across all of them with ease. Do the following:
+
+Create a file within the directory of your sshsudo file. Open up terminal and do the following:
+
+cd ~/Desktop/ShellScripts/
+
+touch myAppRunner
+
+chmod u+x myAppRunner
+
+Now you should have a file in the directory that you can run. If you double click on myAppRunner nothing will happen because we need to give it some code to work with. Open myAppRunner in a text editor like [Sublime](https://href.li/?https://www.sublimetext.com/) Text or Xcode.
+Enter the following code in myAppRunner and click save.
+#!/bin/sh
+IP[0]=192.168.1.1 # Computer 1
+IP[1]=192.168.1.2 # Computer 2
+IP[2]=192.168.1.3 # Computer 3
+~/Desktop/ShellScripts/sshsudo -u myUsername ${IP[0]},${IP[1]},${IP[2]} open ./Desktop/SomeFileToTest.app
+
+Now that you have entered and saved the previous code to your myAppRunner file you can go into terminal within the same directory as myAppRunner and type the following:
+
+
+open myAppRunner
+
+You will be prompted to enter the password on the first computer, but on each consecutive one sshsudo will automatically take care of it and run the command open ./Desktop/SomeFileToTest.app *note: another great way to test is change that last command to say “My computer speaks”
