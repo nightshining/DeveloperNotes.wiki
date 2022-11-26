@@ -41,3 +41,23 @@ IMPORTANT NOTE: Before running this script open up a blank 'Sublime Text’ text
 
 Now in terminal you can run the command ./myNewCliclickApp and it will run the script you just wrote.
 It should work [something like this](https://href.li/?https://giphy.com/gifs/l41JNL5AK3x02uviU)
+
+## Remote Open Applications from Multiple Computers: 
+
+In this entry I’m going to describe how to remotely open an application for multiple computers on the same local network. In order to do this you will need to utilize a few different tools called [SSH Pass](https://href.li/?https://gist.github.com/arunoda/7790979) and [SSH Sudo](https://href.li/?https://code.google.com/archive/p/sshsudo/). This is specifically for Mac OSX. To do this for windows it is a much more difficult approach using Powershell (as far as I know).
+
+Install SSH Pass: This is required in order to utilize SSH Sudo which is the main script you will need in order for this to work. So go ahead and open up terminal and type the following:
+
+(note: You will need [Homebrew](https://href.li/?http://brew.sh/) for Mac OSX)
+
+brew install [https://raw.githubusercontent.com/kadwanev/bigboybrew/master/Library/Formula/sshpass.rb](https://href.li/?https://raw.githubusercontent.com/kadwanev/bigboybrew/master/Library/Formula/sshpass.rb)
+Download SSH Sudo: This is the main tool that will allow us to send a command, enter our password once, then have that command automate without having to enter the password again on multiple computers on the same network. Note: For each computer you want to run a command remotely on, they will require the same username and password for this script to execute. I will go through that setup later in this entry.
+
+You’ll first need to [download](https://href.li/?https://code.google.com/archive/p/sshsudo/downloads) the sshsudo script.
+
+Now, place this somewhere accessible. Example:
+
+~/Desktop/ShellScripts/sshsudo
+
+Now that you have downloaded the file you need to make the script executable by running the following command in terminal.
+chmod +x ~/Desktop/ShellScripts/sshsudo
